@@ -1,0 +1,84 @@
+# ERP Estructuras - PoC en Java
+
+Este proyecto es una prueba de concepto (PoC) de la arquitectura de microservicios propuesta para el sistema ERP Estructuras.  
+El objetivo es mostrar, de manera simplificada, cómo los módulos principales de la empresa (ventas, producción, inventarios, compras y finanzas) pueden funcionar como microservicios independientes, coordinados a través de un API Gateway, y con la capacidad de integrarse con sistemas externos (ejemplo: relojes checadores).
+
+Diagramas de la Arquitectura
+Los diagramas fueron elaborados en PlantUML y representan diferentes vistas de la arquitectura:
+
+1. Diagrama de Contexto:
+Muestra la interacción del usuario con el sistema ERP (MainApp y API Gateway) y los microservicios.
+@startuml
+title ERP Estructuras - Diagrama de Contexto
+actor Usuario
+rectangle "ERP Estructuras (MainApp + API Gateway)" {
+  (MainApp) --> (API Gateway)
+}
+(API Gateway) --> (VentasService)
+(API Gateway) --> (ProduccionService)
+(API Gateway) --> (InventarioService)
+(API Gateway) --> (ComprasService)
+(API Gateway) --> (FinanzasService)
+(API Gateway) --> (ChecadorService)
+Usuario --> (MainApp)
+@enduml
+
+2. Diagrama de Componentes:
+Representa los microservicios principales (Ventas, Producción, Inventarios, Compras, Finanzas) y el sistema externo (Checadores).
+@startuml
+title ERP Estructuras - Diagrama de Componentes
+actor Usuario
+component "MainApp (Consola)" as Console
+component "API Gateway" as Gateway
+component "Ventas Service" as Ventas
+component "Producción Service" as Produccion
+component "Inventarios Service" as Inventarios
+component "Compras Service" as Compras
+component "Finanzas Service" as Finanzas
+component "Checador Service (Sistema Externo)" as Checador
+Usuario --> Console
+Console --> Gateway
+Gateway --> Ventas
+Gateway --> Produccion
+Gateway --> Inventarios
+Gateway --> Compras
+Gateway --> Finanzas
+Gateway --> Checador
+Ventas --> Inventarios
+Produccion --> Inventarios
+Compras --> Inventarios
+Ventas --> Finanzas
+Compras --> Finanzas
+@enduml
+
+3. Vista de Datos (Modelo de Entidades):
+Muestra las principales entidades (Producto, Pedido, Transacción, Checada) y su relación con los microservicios.
+@startuml
+title ERP Estructuras - Diagrama de Despliegue
+actor Usuario
+node "Servidor Local" {
+  node "MainApp (Consola)" {
+    component "MainApp"
+    component "API Gateway"
+  }
+  node "Microservicios" {
+    component "VentasService"
+    component "ProduccionService"
+    component "InventarioService"
+    component "ComprasService"
+    component "FinanzasService"
+  }
+  node "Sistema Externo" {
+    component "ChecadorService"
+  }
+}
+Usuario --> "MainApp"
+@enduml
+
+Requerimientos para ejecutar el código
+- Java 8 o superior  
+- JDK instalado  
+- Opcional: un editor como VS Code, IntelliJ o NetBeans  
+
+Instrucciones para ejecutar el programa
+- Clonar el repositorio:
